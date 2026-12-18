@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Invitations : Noël CMC Tanger</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<style>
+:root{--bg:#faf3e8;--fg:#3a0a10;--muted:#7a5a50;--panel:#fff;--line:#e3d3b8;--accent:#8a1c2b;--on:#fff4e0;--ok:#1d6b3a;--warn:#9a5b00;--bad:#a3201f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#240509;--fg:#fff4e0;--muted:#d2b7a6;--panel:#3a0a10;--line:#6b2a30;--accent:#f2c879;--on:#3a0a10;--ok:#7be0a0;--warn:#f2c879;--bad:#ff9b94}}
+:root[data-theme="dark"]{--bg:#240509;--fg:#fff4e0;--muted:#d2b7a6;--panel:#3a0a10;--line:#6b2a30;--accent:#f2c879;--on:#3a0a10;--ok:#7be0a0;--warn:#f2c879;--bad:#ff9b94}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:Georgia,serif;font-size:26px;margin:4px 0}
+h2{font-size:16px;margin:0 0 12px}
+.sub{margin:0 0 16px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1;min-height:46px;border:2px solid var(--accent);background:transparent;color:var(--fg);font:inherit;font-weight:700;border-radius:12px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--on)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input,textarea{width:100%;min-height:44px;padding:10px 12px;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px}
+textarea{min-height:90px}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:10px;background:var(--accent);color:var(--on);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center}
+.btn.g{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msg{font-size:14px;color:var(--muted);margin:10px 0 0}
+.card{background:#4a0810;color:#fff4e0;border:2px solid #e3b866;border-radius:20px;padding:22px;display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:center}
+@media(max-width:520px){.card{grid-template-columns:1fr}.card .qr{justify-self:center}}
+.card .k{margin:0 0 2px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f2c879}
+.card .ev{margin:0;font-family:Georgia,serif;font-size:22px;line-height:1.15;color:#f2c879}
+.card .who{margin:8px 0 2px;font-size:24px;font-weight:700}
+.card .qr{width:190px;height:190px;background:#fff;border-radius:10px;padding:6px}
+.card .qr svg{display:block;width:100%;height:100%}
+.badge{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;background:#f2c879;color:#3a0a10;font-size:12px;font-weight:700}
+.item{margin-bottom:20px}
+.item .btns{margin-top:8px}
+.cam{background:#000;border-radius:14px;overflow:hidden;aspect-ratio:4/3;display:none}
+.cam.on{display:block}.cam video{width:100%;height:100%;object-fit:cover}
+.res{border-radius:14px;padding:16px;margin-top:14px;border:2px solid var(--line);background:var(--panel)}
+.res.ok{border-color:var(--ok)}.res.warn{border-color:var(--warn)}.res.bad{border-color:var(--bad)}
+.res .st{margin:0 0 6px;font-weight:700}
+.res.ok .st{color:var(--ok)}.res.warn .st{color:var(--warn)}.res.bad .st{color:var(--bad)}
+.arr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Invitations : Noël CMC Tanger</h1>
+<p class="sub">Mardi 29 décembre 2026 · 13h30 – 17h · Restaurant pédagogique du CMC · Dress code : noir</p>
+<div class="tabs"><button id="b1" aria-pressed="true">Invités</button><button id="b2" aria-pressed="false">Accueil</button></div>
+
+<section id="inv" hidden></section>
+<section id="t1">
+<div class="panel">
+<h2>Ajouter un invité</h2>
+<div class="grid">
+<div><label for="nom">Nom</label><input id="nom" autocomplete="off"></div>
+<div><label for="prenom">Prénom</label><input id="prenom" autocomplete="off"></div>
+<div><label for="email">E-mail</label><input id="email" type="email" autocomplete="off"></div>
+<div><label for="tel">WhatsApp</label><input id="tel" placeholder="06 12 34 56 78" autocomplete="off"></div>
+<div><label for="table">Table</label><input id="table" placeholder="facultatif" autocomplete="off"></div>
+</div>
+<div class="btns"><button class="btn" id="add">Créer l’invitation</button></div>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Ajouter plusieurs invités d’un coup</summary>
+<p class="msg">Une ligne par invité : Nom, Prénom, E-mail, WhatsApp, Table (tout est facultatif sauf nom et prénom).</p>
+<textarea id="bulk" placeholder="Alaoui, Sara, sara@mail.com, 0612345678&#10;Benani, Youssef, , 0698765432, Table 3"></textarea>
+<div class="btns"><button class="btn g" id="addbulk">Créer les invitations</button></div>
+</details>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Envoi direct des e-mails</summary>
+<p class="msg">Colle ici le lien de ton application d’envoi Google (voir les instructions). Ensuite le bouton « E-mail » envoie l’invitation tout seul, avec l’image du QR code dans le message.</p>
+<label for="mailurl">Lien d’envoi</label><input id="mailurl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+<div class="btns"><button class="btn" id="mailsave">Enregistrer</button><button class="btn g" id="mailall">Envoyer à tous ceux qui ont un e-mail</button></div>
+</details>
+</div>
+<div class="btns" style="margin:0 0 6px"><button class="btn g" id="exp">Sauvegarder la liste</button><label class="btn g" style="margin:0;text-transform:none;letter-spacing:0;font-size:inherit;color:var(--fg)">Restaurer une sauvegarde<input id="imp" type="file" accept=".json" hidden></label></div>
+<p class="msg" id="note"></p>
+<div id="list" style="margin-top:14px"></div>
+</section>
+
+<section id="t2" hidden>
+<div class="panel">
+<h2>Scanner à l’entrée</h2>
+<div class="btns" style="margin:0 0 6px"><button class="btn" id="staff"></button></div>
+<p class="msg" style="margin:0 0 12px">Mode accueil activé : chaque QR scanné avec l’appareil photo du téléphone ouvre le site et valide l’entrée automatiquement.</p>
+<div class="cam" id="cam"><video id="vid" playsinline muted></video></div>
+<div class="btns"><button class="btn" id="start">Ouvrir la caméra</button><button class="btn g" id="stop" hidden>Arrêter</button>
+<label class="btn g" style="margin:0;text-transform:none;letter-spacing:0;font-size:inherit;color:var(--fg)">Photo d’un QR code<input id="file" type="file" accept="image/*" capture="environment" hidden></label></div>
+<div class="grid" style="margin-top:12px;align-items:end"><div><label for="man">Ou saisir le code (ex. NOEL26-A1B2C3)</label><input id="man" autocomplete="off"></div><div><button class="btn g" id="ok">Valider le code</button></div></div>
+<p class="msg" id="smsg"></p>
+<div id="res"></div>
+</div>
+<div class="panel">
+<h2 id="stats"></h2>
+<div id="arr"></div>
+<div class="btns"><button class="btn g" id="reset">Remettre les entrées à zéro</button></div>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},GK='noel26-g',CK='noel26-c';
+function ls(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var G=ls(GK,[]),C=ls(CK,{}),P=ls('noel26-p',{});
+var MU=ls('noel26-mail',''),SENT=ls('noel26-sent',{});
+function reload(){G=ls(GK,[]);C=ls(CK,{});P=ls('noel26-p',{})}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function hhmm(t){return new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function uid(){return Math.random().toString(36).slice(2,8).toUpperCase()}
+function phone(p){p=String(p||'').replace(/\D/g,'');if(/^0\d{9}$/.test(p))p='212'+p.slice(1);return p}
+function code(g){return 'NOEL26-'+g.id}
+function enc(a){var b=unescape(encodeURIComponent(JSON.stringify(a))),h='',i;for(i=0;i<b.length;i++)h+=('0'+b.charCodeAt(i).toString(16)).slice(-2);return h}
+function dec(s){try{var b='',i;for(i=0;i+1<s.length;i+=2)b+=String.fromCharCode(parseInt(s.substr(i,2),16));var a=JSON.parse(decodeURIComponent(escape(b)));return Array.isArray(a)&&a.length>=3?a:null}catch(e){return null}}
+function base(){return location.protocol.indexOf('http')===0?location.origin+location.pathname:''}
+function link(g){return base()?base()+'#i-'+enc([g.id,g.nom,g.prenom,g.table||'']):qrText(g)}
+function checkin(g){
+if(G.length&&!G.some(function(x){return x.id===g.id}))return{cls:'bad',st:'Invitation non reconnue',sub:'Cet invité n’est pas dans la liste de ce téléphone.'};
+if(C[g.id])return{cls:'warn',st:'Invitation déjà utilisée',sub:'Déjà scanné à '+hhmm(C[g.id])};
+C[g.id]=Date.now();P[g.id]=[g.nom,g.prenom,g.table||''];sv(CK,C);sv('noel26-p',P);
+return{cls:'ok',st:'✓ Invitation valide',sub:'Entrée validée à '+hhmm(C[g.id])+(G.length?'':' (ce téléphone n’a pas la liste des invités : invitation non comparée à une liste)')}}
+function asc(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'')}
+function qrText(g){return 'INVITATION - Fete de Noel CMC Tanger\n'+asc(g.prenom+' '+g.nom)+(g.table?'\n'+asc(g.table):'')+'\nMardi 29 decembre 2026, 13h30-17h\nRestaurant pedagogique du CMC\nDress code : Noir\nCode : '+code(g)}
+function qrObj(t){var q=qrcode(0,'L');q.addData(t);q.make();return q}
+function qrSvg(t){
+if(typeof qrcode==='undefined')return '<span style="color:#000;font-size:12px">Internet requis une première fois pour créer les QR codes.</span>';
+var q=qrObj(t),n=q.getModuleCount(),m=2,s=n+2*m,d='';
+for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+m)+','+(r+m)+'h1v1h-1z';
+return '<svg viewBox="0 0 '+s+' '+s+'" shape-rendering="crispEdges"><rect width="'+s+'" height="'+s+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+}
+function tab(t){try{history.replaceState(null,'',t===2?'#accueil':'#invites')}catch(e){}$('t1').hidden=t!==1;$('t2').hidden=t!==2;$('b1').setAttribute('aria-pressed',t===1);$('b2').setAttribute('aria-pressed',t===2);if(t===1)stopCam();else{reload();stats()}}
+$('b1').onclick=function(){tab(1)};$('b2').onclick=function(){tab(2)};
+
+/* ---------- Invités ---------- */
+function render(){
+if(!G.length){$('list').innerHTML='<p class="msg">Aucune invitation pour l’instant.</p>';return}
+$('list').innerHTML=G.map(function(g,i){
+return '<div class="item"><article class="card"><div><p class="k">Invitation</p><p class="ev">Fête de Noël et de fin d’année</p><p class="who">'+esc(g.prenom)+' '+esc(g.nom)+(g.table?'<span class="badge">'+esc(g.table)+'</span>':'')+(C[g.id]?'<span class="badge">✓ arrivé</span>':'')+(SENT[g.id]?'<span class="badge">✉ envoyé</span>':'')+'</p><p style="margin:6px 0 0;font-size:14px">Mardi 29 décembre 2026 · 13h30 – 17h<br>Restaurant pédagogique du CMC<br><b style="color:#f2c879">Dress code : Noir</b></p></div><div class="qr">'+qrSvg(link(g))+'</div></article>'+
+'<div class="btns"><button class="btn" data-a="wa" data-i="'+i+'">WhatsApp</button><button class="btn" data-a="mail" data-i="'+i+'">E-mail</button><button class="btn g" data-a="img" data-i="'+i+'">Image</button><button class="btn g" data-a="rm" data-i="'+i+'">Retirer</button></div></div>';
+}).join('');
+}
+function add(a){var nom=(a[0]||'').trim(),pre=(a[1]||'').trim();if(!nom||!pre)return false;G.push({id:uid(),nom:nom,prenom:pre,email:(a[2]||'').trim(),tel:(a[3]||'').trim(),table:(a[4]||'').trim()});return true}
+$('add').onclick=function(){if(add([$('nom').value,$('prenom').value,$('email').value,$('tel').value,$('table').value])){sv(GK,G);['nom','prenom','email','tel','table'].forEach(function(i){$(i).value=''});render();$('nom').focus()}};
+$('addbulk').onclick=function(){var n=0;$('bulk').value.split(/\n/).forEach(function(l){if(add(l.split(/[,;\t]/)))n++});if(n){sv(GK,G);$('bulk').value='';render()}};
+
+function png(g){return new Promise(function(res){
+var W=900,H=1230,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+x.fillStyle='#4a0810';x.fillRect(0,0,W,H);x.strokeStyle='#e3b866';x.lineWidth=6;x.strokeRect(24,24,W-48,H-48);
+x.textAlign='center';x.fillStyle='#f2c879';x.font='bold 26px Arial';x.fillText('I N V I T A T I O N',W/2,110);
+x.font='bold 56px Georgia';x.fillText('Fête de Noël',W/2,190);x.fillText('et de fin d’année',W/2,255);
+x.fillStyle='#fff4e0';var nm=g.prenom+' '+g.nom,fs=64;x.font='bold '+fs+'px Arial';
+while(x.measureText(nm).width>W-120&&fs>28){fs-=4;x.font='bold '+fs+'px Arial'}x.fillText(nm,W/2,370);
+if(g.table){x.fillStyle='#f2c879';x.font='bold 32px Arial';x.fillText(g.table,W/2,420)}
+x.fillStyle='#fff4e0';x.font='32px Arial';x.fillText('Mardi 29 décembre 2026 · 13h30 – 17h',W/2,490);x.fillText('Restaurant pédagogique du CMC',W/2,540);x.fillStyle='#f2c879';x.font='bold 34px Arial';x.fillText('Dress code : Noir',W/2,598);
+var q=qrObj(link(g)),n=q.getModuleCount(),m=2,s=n+2*m,u=Math.floor(400/s),sz=u*s,ox=(W-sz)/2,oy=660;
+x.fillStyle='#fff';x.fillRect(ox-20,oy-20,sz+40,sz+40);x.fillStyle='#000';
+for(var r=0;r<n;r++)for(var k=0;k<n;k++)if(q.isDark(r,k))x.fillRect(ox+(k+m)*u,oy+(r+m)*u,u,u);
+x.fillStyle='#e8d3b0';x.font='28px Arial';x.fillText('Présentez ce QR code à l’entrée',W/2,oy+sz+90);
+c.toBlob(res,'image/png')})}
+function dl(b,name){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function msg(g){return 'Bonjour '+g.prenom+',\n\nTu es invité(e) à la Fête de Noël et de fin d’année de la CMC Tanger.\n📅 Mardi 29 décembre 2026, de 13h30 à 17h\n📍 Restaurant pédagogique du CMC\n🖤 Dress code : noir\n\nTon invitation avec ton QR code est jointe à ce message. Présente-la à l’entrée.'+(base()?'\n\nTon invitation en ligne : '+link(g):'')+'\n\nÀ bientôt !'}
+function b64(b){return new Promise(function(res){var f=new FileReader();f.onload=function(){res(String(f.result).split(',')[1])};f.readAsDataURL(b)})}
+function mailHtml(g){return '<div style="font-family:Arial,sans-serif;color:#2a1216"><p>Bonjour '+esc(g.prenom)+',</p><p>Tu es invité(e) à la Fête de Noël et de fin d’année de la CMC Tanger.</p><p>📅 Mardi 29 décembre 2026, de 13h30 à 17h<br>📍 Restaurant pédagogique du CMC<br>🖤 Dress code : noir</p><p>Voici ton invitation avec ton QR code. Présente-la à l’entrée :</p><p><img src="cid:inv" alt="Invitation" style="width:100%;max-width:420px"></p>'+(base()?'<p>Ton invitation en ligne : <a href="'+link(g)+'">ouvrir</a></p>':'')+'<p>À bientôt !</p></div>'}
+var busy=0;
+function mailSend(g){
+busy++;
+return png(g).then(b64).then(function(p){return fetch(MU,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({to:g.email,subject:'Invitation : Fête de Noël et de fin d’année, CMC Tanger',text:msg(g),html:mailHtml(g),png:p,filename:'invitation-'+asc(g.prenom+'-'+g.nom).replace(/\s+/g,'-')+'.png'})})})
+.then(function(r){return r.text()}).then(function(t){if(String(t).trim()!=='ok')throw new Error(String(t).slice(0,80)||'réponse vide');SENT[g.id]=Date.now();sv('noel26-sent',SENT)}).then(function(){busy--},function(e){busy--;throw e})}
+function send(g,via){
+var n=$('note'),url;
+if(via==='wa'){if(!phone(g.tel)){n.textContent='Pas de numéro WhatsApp pour '+g.prenom+'.';return}url='https://wa.me/'+phone(g.tel)+'?text='+encodeURIComponent(msg(g));window.open(url,'_blank')}
+else{if(!g.email){n.textContent='Pas d’e-mail pour '+g.prenom+'.';return}
+if(MU){n.textContent='Envoi à '+g.email+'…';mailSend(g).then(function(){n.textContent='✓ E-mail envoyé à '+g.email;render()}).catch(function(e){n.textContent='L’envoi a échoué ('+(e&&e.message||'erreur')+'). Vérifie le lien d’envoi, ou regarde dans les e-mails envoyés de Gmail avant de réessayer.'});return}
+location.href='mailto:'+g.email+'?subject='+encodeURIComponent('Invitation : Fête de Noël CMC Tanger')+'&body='+encodeURIComponent(msg(g))}
+png(g).then(function(b){dl(b,'invitation-'+g.prenom+'-'+g.nom+'.png');n.textContent='L’image de l’invitation de '+g.prenom+' vient d’être téléchargée. Joins-la au message qui s’est ouvert.'})}
+$('list').onclick=function(e){
+var b=e.target.closest('button[data-a]');if(!b)return;var g=G[+b.dataset.i],a=b.dataset.a;
+if(a==='rm'){G.splice(+b.dataset.i,1);sv(GK,G);render()}
+else if(a==='img'){png(g).then(function(bl){dl(bl,'invitation-'+g.prenom+'-'+g.nom+'.png')})}
+else send(g,a)};
+$('exp').onclick=function(){dl(new Blob([JSON.stringify({g:G,c:C})],{type:'application/json'}),'invites-noel-cmc.json')};
+$('imp').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);G=d.g||[];C=d.c||{};sv(GK,G);sv(CK,C);render();$('note').textContent='Sauvegarde restaurée.'}catch(x){$('note').textContent='Fichier de sauvegarde invalide.'}};r.readAsText(f);e.target.value=''};
+
+$('mailurl').value=MU;
+$('mailsave').onclick=function(){var v=$('mailurl').value.trim();if(v&&v.indexOf('https://script.google.com/')!==0){$('note').textContent='Ce lien ne ressemble pas à une application Google (il doit commencer par https://script.google.com/).';return}MU=v;sv('noel26-mail',v);$('note').textContent=v?'Envoi direct des e-mails activé.':'Envoi direct désactivé : le bouton E-mail ouvrira ton application de messagerie.'};
+$('mailall').onclick=function(){var n=$('note');if(!MU){n.textContent='Colle d’abord le lien d’envoi, puis appuie sur Enregistrer.';return}if(busy){n.textContent='Un envoi est déjà en cours, attends qu’il se termine.';return}
+var todo=G.filter(function(g){return g.email&&!SENT[g.id]});if(!todo.length){n.textContent='Aucun invité à qui envoyer (pas d’e-mail, ou déjà envoyé).';return}
+if(!confirm('Envoyer '+todo.length+' e-mail(s) maintenant ? Gmail permet environ 100 e-mails par jour.'))return;
+var i=0,ok=0;(function next(){if(i>=todo.length){n.textContent='Terminé : '+ok+' envoyé(s) sur '+todo.length+(ok<todo.length?'. Les autres ont échoué : réessaie avec « E-mail » sur chaque invité.':'.');render();return}
+var g=todo[i++];n.textContent='Envoi '+i+'/'+todo.length+' : '+g.prenom+'…';mailSend(g).then(function(){ok++}).catch(function(){}).then(function(){setTimeout(next,1200)})})()};
+
+/* ---------- Accueil ---------- */
+function stats(){
+var ids=Object.keys(C).sort(function(a,b){return C[b]-C[a]});
+$('stats').textContent='Déjà arrivés : '+ids.length+(G.length?' sur '+G.length:'');
+$('staff').textContent='Mode accueil : '+(ls('noel26-s',false)?'activé (appuie pour désactiver)':'désactivé (appuie pour activer)');
+$('arr').innerHTML=ids.map(function(id){var g=G.filter(function(x){return x.id===id})[0],p=P[id];if(!g&&p)g={nom:p[0],prenom:p[1],table:p[2]};return '<div class="arr"><span>'+(g?esc(g.prenom+' '+g.nom)+(g.table?' · '+esc(g.table):''):'Inconnu ('+esc(id)+')')+'</span><b>'+hhmm(C[id])+'</b></div>'}).join('');
+}
+function handle(t){
+var box=$('res'),hm=/#i-([0-9a-f]+)/.exec(String(t)),a=hm?dec(hm[1]):null,m=/NOEL26-([A-Z0-9]{6})/.exec(String(t).toUpperCase());
+if(!a&&!m){box.innerHTML='<div class="res bad"><p class="st">QR code non reconnu</p></div>';return}
+var g=a?{id:a[0],nom:a[1],prenom:a[2],table:a[3]}:G.filter(function(x){return x.id===m[1]})[0];
+if(!g){box.innerHTML='<div class="res bad"><p class="st">Invité introuvable dans cette liste</p></div>';return}
+var r=checkin(g),cls=r.cls,st=r.st;
+box.innerHTML='<div class="res '+cls+'"><p class="st">'+esc(st)+'</p><p class="msg" style="margin:0 0 8px;font-size:17px">'+esc(r.sub)+'</p><p style="margin:0;font-size:26px;font-weight:700">'+esc(g.prenom)+' '+esc(g.nom)+'</p>'+(g.table?'<p style="margin:2px 0 0;font-weight:700">'+esc(g.table)+'</p>':'')+'<p class="msg">Fête de Noël et de fin d’année · Mardi 29 décembre 2026 · 13h30 – 17h</p></div>';
+stats();render();
+}
+var stream=null,timer=null,last='',lastAt=0,cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+var det=(typeof BarcodeDetector!=='undefined')?new BarcodeDetector({formats:['qr_code']}):null;
+function onCode(t){var n=Date.now();if(t===last&&n-lastAt<3000)return;last=t;lastAt=n;handle(t)}
+function decode(){
+if(!stream)return;var v=$('vid');
+if(v.readyState>=2&&v.videoWidth){cv.width=v.videoWidth;cv.height=v.videoHeight;cx.drawImage(v,0,0);
+if(typeof jsQR!=='undefined'){var im=cx.getImageData(0,0,cv.width,cv.height),r=jsQR(im.data,im.width,im.height);if(r)onCode(r.data)}
+else if(det)det.detect(cv).then(function(r){if(r&&r[0])onCode(r[0].rawValue)}).catch(function(){})}
+timer=setTimeout(decode,250)}
+function startCam(){
+var m=$('smsg');m.textContent='Ouverture de la caméra…';
+if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){m.textContent='La caméra ne marche pas dans ce navigateur ou cette page. Ouvre le lien dans Chrome ou Safari (pas dans WhatsApp/Instagram), ou utilise « Photo d’un QR code ».';return}
+var v=$('vid');v.setAttribute('playsinline','');v.muted=true;
+function go(c){return navigator.mediaDevices.getUserMedia(c)}
+go({video:{facingMode:{ideal:'environment'}},audio:false}).catch(function(){return go({video:true,audio:false})}).then(function(s){
+stream=s;v.srcObject=s;$('cam').classList.add('on');$('start').hidden=true;$('stop').hidden=false;m.textContent='Place le QR code dans l’image.';
+var p=v.play();if(p&&p.catch)p.catch(function(){});decode()})
+.catch(function(e){var n=e&&e.name||'';m.textContent=(n==='NotAllowedError'||n==='SecurityError'?'Caméra bloquée : autorise la caméra pour ce site dans les réglages du navigateur, puis réessaie.':n==='NotFoundError'?'Aucune caméra trouvée.':n==='NotReadableError'?'La caméra est utilisée par une autre application.':'Caméra impossible ('+n+').')+' Tu peux utiliser « Photo d’un QR code ».'})}
+function stopCam(){clearTimeout(timer);if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}$('cam').classList.remove('on');$('start').hidden=false;$('stop').hidden=true}
+$('start').onclick=startCam;$('stop').onclick=stopCam;
+$('ok').onclick=function(){if($('man').value.trim()){last='';handle($('man').value);$('man').value=''}};
+$('man').onkeydown=function(e){if(e.key==='Enter')$('ok').onclick()};
+$('file').onchange=function(e){
+var f=e.target.files[0];if(!f)return;var im=new Image(),u=URL.createObjectURL(f);
+im.onload=function(){var k=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));cv.width=Math.round(im.naturalWidth*k);cv.height=Math.round(im.naturalHeight*k);cx.drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);
+var r=typeof jsQR!=='undefined'?jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height):null;
+if(r){last='';onCode(r.data)}else $('res').innerHTML='<div class="res bad"><p class="st">Aucun QR code lu sur cette photo</p></div>'};
+im.src=u;e.target.value=''};
+var armed=false;
+$('reset').onclick=function(){
+if(!armed){armed=true;$('reset').textContent='Confirmer la remise à zéro';setTimeout(function(){armed=false;$('reset').textContent='Remettre les entrées à zéro'},4000);return}
+C={};sv(CK,C);armed=false;$('reset').textContent='Remettre les entrées à zéro';$('res').innerHTML='';last='';stats();render()};
+$('staff').onclick=function(){sv('noel26-s',!ls('noel26-s',false));stats()};
+function route(){
+var m=/^#i-([0-9a-f]+)$/.exec(location.hash),a=m?dec(m[1]):null,inv=$('inv'),vs=document.querySelectorAll('h1,.sub,.tabs');
+if(!a){inv.hidden=true;[].forEach.call(vs,function(e){e.hidden=false});tab(location.hash==='#accueil'?2:1);return}
+[].forEach.call(vs,function(e){e.hidden=true});$('t1').hidden=true;$('t2').hidden=true;inv.hidden=false;
+var g={id:a[0],nom:a[1],prenom:a[2],table:a[3]},b='';
+if(ls('noel26-s',false)){reload();var r=checkin(g);stats();b='<div class="res '+r.cls+'" style="margin:0 0 14px"><p class="st" style="font-size:20px;margin:0">'+esc(r.st)+'</p><p style="margin:6px 0 0;font-size:16px">'+esc(r.sub)+'</p><p style=\"margin:10px 0 0\"><a href=\"#accueil\" style=\"font-weight:700\">Voir la liste d’accueil</a></p></div>'}
+document.title='Invitation : '+g.prenom+' '+g.nom;
+inv.innerHTML=b+'<article class="card"><div><p class="k">Invitation</p><p class="ev">Fête de Noël et de fin d’année</p><p class="who">'+esc(g.prenom)+' '+esc(g.nom)+(g.table?'<span class="badge">'+esc(g.table)+'</span>':'')+'</p><p style="margin:6px 0 0;font-size:14px">Mardi 29 décembre 2026 · 13h30 – 17h<br>Restaurant pédagogique du CMC<br><b style="color:#f2c879">Dress code : Noir</b></p></div><div class="qr">'+qrSvg(link(g))+'</div></article><p class="msg">Présente ce QR code à l’accueil le jour de l’événement.</p>';
+}
+function refresh(){reload();stats();render()}
+window.addEventListener('storage',refresh);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
+window.addEventListener('focus',refresh);
+window.addEventListener('pageshow',refresh);
+render();
+route();
+window.addEventListener('hashchange',route);
+})();
+</script>
+</body>
+</html>
